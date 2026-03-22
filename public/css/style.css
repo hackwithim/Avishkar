@@ -1,0 +1,292 @@
+/* Webworks Project Aavishkar Events Styles */
+
+:root {
+    /* Vibrant Neon & Deep Dark Variables */
+    --primary-color: #00e5ff; /* Cyan */
+    --secondary-color: #b027ff; /* Purple */
+    --accent-color: #ff2a5f; /* Pink/Red */
+    
+    --primary-glow: rgba(0, 229, 255, 0.4);
+    --secondary-glow: rgba(176, 39, 255, 0.4);
+    
+    --bg-deep: #050508;
+    --dark-bg: #0b0d14;
+    --card-bg: rgba(18, 20, 31, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+
+    --text-white: #ffffff;
+    --text-gray: #a3abc2;
+    --text-muted: #6b7280;
+    
+    --gradient-1: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    --gradient-2: linear-gradient(45deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Animated Blobs */
+.bg-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    opacity: 0.4;
+    border-radius: 50%;
+    animation: float 20s infinite ease-in-out;
+}
+.blob-1 {
+    top: -10%; left: -10%;
+    width: 500px; height: 500px;
+    background: var(--secondary-color);
+    animation-delay: 0s;
+}
+.blob-2 {
+    bottom: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: var(--primary-color);
+    animation-delay: -5s;
+    animation-duration: 25s;
+}
+.blob-3 {
+    top: 40%; left: 50%;
+    width: 400px; height: 400px;
+    background: var(--accent-color);
+    animation-delay: -10s;
+    opacity: 0.2;
+}
+
+.main-content { flex: 1; }
+
+h1, h2, h3, h4, h5, h6, .brand, .navbar-brand {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* Glassmorphism nav */
+.glass-navbar {
+    background: rgba(8, 10, 16, 0.65) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-gray) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background: var(--gradient-1);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover { color: var(--text-white) !important; }
+.navbar-nav .nav-link:hover::after { width: 100%; }
+
+/* Gradients text */
+.text-gradient {
+    background: var(--gradient-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.text-gradient-2 {
+    background: var(--gradient-2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.bg-gradient-primary { background: var(--gradient-1); }
+
+/* Premium Cards */
+.card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border) !important;
+    border-radius: 1rem;
+}
+
+.hover-card {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 20px rgba(0, 229, 255, 0.15);
+    border-color: rgba(0, 229, 255, 0.4) !important;
+    z-index: 2;
+}
+
+/* Micro-animations */
+.hover-glow {
+    transition: all 0.3s ease;
+}
+.hover-glow:hover {
+    color: var(--primary-color) !important;
+    text-shadow: 0 0 12px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+/* Premium Buttons */
+.btn-primary {
+    background: var(--gradient-1);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+}
+.btn-outline-light {
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(5px);
+    color: var(--text-white);
+}
+
+.btn-glow {
+    position: relative;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: inherit;
+    background: var(--gradient-1);
+    z-index: -1;
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.btn-glow:hover {
+    transform: translateY(-3px);
+    color: #fff;
+}
+.btn-glow:hover::before { opacity: 0.8; }
+
+.btn-outline-light:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.3);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.social-btn:hover {
+    background: var(--gradient-1);
+    transform: translateY(-5px) rotate(8deg);
+    border-color: transparent;
+    color: white !important;
+}
+
+.letter-spacing-1 { letter-spacing: 1px; }
+
+/* Timeline (Schedule) */
+.timeline { position: relative; }
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 20px;
+    width: 2px;
+    background: var(--gradient-1);
+    opacity: 0.5;
+}
+@media (min-width: 768px) {
+    .timeline::before { display: none; }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -50px) rotate(10deg); }
+    66% { transform: translate(-20px, 20px) rotate(-10deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-up { animation: fadeInUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) backwards; }
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+
+/* Autofill Fix for Dark Mode Forms */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--dark-bg) inset !important;
+    -webkit-text-fill-color: var(--text-white) !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Form controls */
+.form-control, .form-select {
+    background-color: rgba(255,255,255,0.03) !important;
+    border: 1px solid var(--card-border) !important;
+    color: var(--text-white) !important;
+    transition: all 0.3s;
+    color-scheme: dark !important;
+}
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255,255,255,0.06) !important;
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 229, 255, 0.25) !important;
+}
+
+/* Ensure native dropdown popups inherit dark themed background */
+select option, .form-select option {
+    background-color: var(--dark-bg) !important;
+    color: var(--text-white) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary-color); }
